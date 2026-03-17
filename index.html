@@ -3,76 +3,85 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Guia CSS: Display & Position</title>
+    <title>Pesquisa ABNT - Etapa 1</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header class="header-principal">
-        <h1>Laboratório de CSS: Display & Position</h1>
-        <p>Projeto Acadêmico - Etapa 2</p>
+    <header class="document-header">
+        <h1>Relatório de Pesquisa: CSS Layout</h1>
+        <div class="line"></div>
     </header>
 
-    <main class="container">
-        
+    <main class="content">
         <section id="display-section">
-            <h2>1. Propriedade Display</h2>
+            <h2>1. Conceito da Propriedade Display</h2>
+            <p>A propriedade display é o componente fundamental para determinar o comportamento do "Box Model" no CSS. Ela dita como o elemento se posiciona em relação aos demais componentes da interface e como seus elementos filhos serão organizados internamente.</p>
+
+            <h3>1.1. Explicação dos Valores</h3>
             
-            <div class="demo-box">
-                <h3>Display: Block</h3>
-                <p>Ocupam toda a largura. Empilham um sobre o outro.</p>
-                <div class="bg-block">Bloco 1</div>
-                <div class="bg-block">Bloco 2</div>
+            <div class="topic">
+                <h4>Valores de Fluxo Tradicional</h4>
+                <p><strong>block:</strong> Define que o elemento deve ocupar toda a largura de seu container pai, iniciando obrigatoriamente em uma nova linha.</p>
+                <p><strong>inline:</strong> O elemento ocupa apenas o espaço estritamente necessário para seu conteúdo, permitindo que outros elementos fiquem ao seu lado na mesma linha.</p>
+                <p><strong>inline-block:</strong> Combina o comportamento de fluxo do inline (não quebra linha) com as capacidades do block (aceita definições de largura e altura).</p>
             </div>
 
-            <div class="demo-box">
-                <h3>Display: Inline-Block</h3>
-                <p>Ficam lado a lado, mas aceitam largura e altura.</p>
-                <div class="bg-inline-block">Item 1</div>
-                <div class="bg-inline-block">Item 2</div>
+            <div class="topic">
+                <h4>Sistemas de Layout Modernos</h4>
+                <p><strong>flex:</strong> Estabelece um contexto de formatação flexível unidimensional (em linha ou coluna).</p>
+                <p><strong>grid:</strong> Ativa um sistema de grade bidimensional, permitindo controle preciso sobre linhas e colunas simultaneamente.</p>
+                <p><strong>inline-flex / inline-grid:</strong> Aplicam os modelos Flex e Grid, mas mantêm o container pai com comportamento inline em relação ao resto da página.</p>
+                <p><strong>flow-root:</strong> Gera um elemento de bloco que estabelece um novo contexto de formatação, útil para evitar que floats "vazem" do container.</p>
+                <p><strong>table:</strong> Faz com que o elemento se comporte estruturalmente como uma tabela HTML.</p>
             </div>
 
-            <div class="demo-box">
-                <h3>Display: Flex</h3>
-                <p>Alinhamento moderno e flexível de elementos filhos.</p>
-                <div class="flex-container">
-                    <div class="flex-item">A</div>
-                    <div class="flex-item">B</div>
-                    <div class="flex-item">C</div>
-                </div>
+            <div class="topic">
+                <h4>Sistemas de Sintaxe Composta (Multi-keyword)</h4>
+                <p>A especificação moderna permite combinar o comportamento externo e interno:</p>
+                <ul>
+                    <li><strong>block flow / inline flow:</strong> Define o box externo e o fluxo interno normal.</li>
+                    <li><strong>block flex / inline flex:</strong> Box externo (bloco ou inline) com container flex interno.</li>
+                    <li><strong>block grid / inline grid:</strong> Box externo com container grid interno.</li>
+                    <li><strong>block flow-root / inline flow-root:</strong> Box externo com novo contexto de formatação interno.</li>
+                </ul>
             </div>
         </section>
-
-        <hr>
 
         <section id="position-section">
-            <h2>2. Propriedade Position</h2>
+            <h2>2. Conceito da Propriedade Position</h2>
+            <p>A propriedade position define o método de posicionamento de um elemento no documento. Ela permite que desenvolvedores movam elementos para locais específicos, sobreponham conteúdos ou fixem elementos na tela.</p>
 
-            <div class="demo-box pos-relative">
-                <h3>Position: Relative</h3>
-                <p>Movido 20px para a direita e 10px para baixo da sua origem.</p>
-                <div class="box-relative">Relativo</div>
+            <h3>2.1. Explicação dos Valores de Position</h3>
+            
+            <div class="card">
+                <strong>static</strong>
+                <p>É o valor padrão de todos os elementos. O item segue o fluxo normal da página e não é afetado pelas propriedades top, bottom, left ou right.</p>
             </div>
 
-            <div class="demo-box parent-absolute">
-                <h3>Position: Absolute</h3>
-                <p>Posicionado no canto inferior direito do container pai.</p>
-                <div class="box-absolute">Absoluto</div>
+            <div class="card">
+                <strong>relative</strong>
+                <p>O elemento é posicionado em relação à sua própria posição original. O espaço que ele ocupava originalmente no fluxo da página permanece reservado.</p>
             </div>
 
-            <div class="demo-box">
-                <h3>Position: Sticky</h3>
-                <p>Role a página para ver este elemento "grudar" no topo.</p>
-                <div class="box-sticky">Eu sou Sticky!</div>
+            <div class="card">
+                <strong>absolute</strong>
+                <p>O elemento é removido do fluxo normal da página. Ele se posiciona em relação ao ancestral mais próximo que tenha uma posição diferente de static (geralmente um pai "relative").</p>
+            </div>
+
+            <div class="card">
+                <strong>fixed</strong>
+                <p>O elemento é posicionado em relação ao viewport (janela do navegador). Ele permanece fixo no mesmo local da tela, independentemente da rolagem da página.</p>
+            </div>
+
+            <div class="card">
+                <strong>sticky</strong>
+                <p>Funciona como uma mistura de relative e fixed. O elemento permanece no fluxo normal até atingir um ponto de rolagem específico, onde ele passa a se comportar como fixo dentro do seu container pai.</p>
             </div>
         </section>
-
     </main>
 
-    <div class="box-fixed">Fixed (Menu Flutuante)</div>
-
-    <footer style="height: 1000px; padding-top: 50px;">
-        <p align="center">Fim da página (Espaço extra para testar o Sticky e Fixed)</p>
+    <footer>
     </footer>
 
 </body>
